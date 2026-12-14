@@ -7,13 +7,12 @@
     "subRole": "Distributed Systems · Backend · Applied AI",
     "location": "Hyderabad, India",
     "university": "IIITDM Kurnool · B.Tech CSE (2023–2027)",
-    "cgpa": "8.2 / 10.0",
     "email": "saathvikk202@gmail.com",
     "phone": "+91 99081 79816",
     "phoneHref": "tel:+919908179816",
     "resumePath": "/Saathvik_Kalepu_Resume.pdf",
-    "availability": "Open to SWE & Applied AI roles",
-    "leetcodeSolved": 350
+    "availability": "Open to 2027 internships, and full-time from June 2027",
+    "leetcodeSolved": 357
   },
   "experiences": [
     {
@@ -95,9 +94,9 @@
       "year": "2026",
       "accent": "#1d4ed8",
       "question": "If a storage node goes dark mid-write, do any client requests drop?",
-      "answer": "No. Raft elects a new leader in ~2 seconds, Dynamo quorum keeps writes consistent across live replicas, and acknowledged writes replay cleanly from the WAL.",
-      "architecture": "Built from scratch in Go with zero third-party dependencies: Raft consensus, Dynamo quorum R/W, consistent hashing ring, hinted handoff, and an LSM-tree storage engine (WAL, memtable, SSTables, bloom filters, compaction).",
-      "proofMetric": "17,658 concurrent writes · 0 failures under node-kills · ~2s failover",
+      "answer": "No. With three replicas and a write quorum of two, the cluster keeps accepting writes when a node dies, and the missed ones are handed back when it returns. A separate Raft mode gives strong consistency and elects a new leader in about two seconds.",
+      "architecture": "Written from scratch in Go with zero third-party dependencies. Two replication modes over one storage engine: Dynamo-style quorum (consistent hashing, hinted handoff, read repair) and Raft. The LSM engine has a WAL, memtable, bloom filters, sparse index and compaction.",
+      "proofMetric": "17,658 writes · 0 failed while random nodes were killed · ~2s leader failover",
       "tags": [
         "Go",
         "Raft Consensus",
@@ -105,7 +104,12 @@
         "WAL & Bloom Filters",
         "Docker"
       ],
-      "repo": "https://github.com/saathvik-codes/quorumdb"
+      "repo": "https://github.com/saathvik-codes/quorumdb",
+      "concepts": [
+        "Distributed systems",
+        "Databases & storage",
+        "Operating systems & concurrency"
+      ]
     },
     {
       "index": "02",
@@ -125,28 +129,39 @@
         "SHA-256",
         "Binary Sockets"
       ],
-      "repo": "https://github.com/saathvik-codes/aetherflow"
+      "repo": "https://github.com/saathvik-codes/aetherflow",
+      "concepts": [
+        "Networking",
+        "Operating systems & concurrency"
+      ]
     },
     {
       "index": "03",
       "slug": "onroad",
       "title": "OnRoad",
-      "category": "Full-Stack · Pricing Engine",
+      "category": "Full-Stack · Web + Android",
       "year": "2026",
       "accent": "#0369a1",
       "question": "Why does the on-road price of a car differ so much from its ex-showroom sticker?",
       "answer": "Each Indian state computes RTO road tax slabs, cess, insurance, and green tax differently. OnRoad computes every line item deterministically upfront.",
-      "architecture": "Full-stack Indian automotive pricing platform combining Next.js 16, Three.js interactive vehicle inspection, MapLibre dealer locator, and FastAPI + SQLite WAL.",
+      "architecture": "One FastAPI + SQLite (WAL) backend serving a Next.js 16 website, with a Three.js car viewer and a MapLibre dealer map, and a native Android app in Kotlin and Jetpack Compose.",
       "proofMetric": "36 States & UTs · 2,500+ variants · 2,200+ dealers",
       "tags": [
-        "Next.js 16",
         "FastAPI",
+        "Next.js 16",
+        "Kotlin",
+        "Jetpack Compose",
         "Three.js",
         "MapLibre",
         "SQLite WAL"
       ],
       "repo": "https://github.com/saathvik-codes/OnRoad",
-      "live": "https://onroad-frontend.onrender.com/"
+      "live": "https://onroad-frontend.onrender.com/",
+      "concepts": [
+        "Full-stack & web",
+        "Mobile",
+        "Databases & storage"
+      ]
     },
     {
       "index": "04",
@@ -156,7 +171,7 @@
       "year": "2026",
       "accent": "#0f766e",
       "question": "How do you prevent tool-calling agents from misrouting ambiguous support tickets?",
-      "answer": "Classify intent explicitly before invoking tools: our Banking77 classifier routes 77 classes at 93% top-1 accuracy, and systematic evals lifted agent pass rate from 67% to 83%.",
+      "answer": "Classify the intent before any tool runs. The Banking77 classifier sorts messages into 77 intents at 93% accuracy, and its prediction guides the agent. A repeatable eval suite caught a tool-selection bug; fixing it raised the pass rate from 67% to 83%.",
       "architecture": "Two-stage routing pipeline: HuggingFace encoder evaluated across 3,080 held-out Banking77 cases feeding a structured LangChain tool agent behind FastAPI.",
       "proofMetric": "93% test accuracy (98.4% top-3) · Eval pass rate 67% → 83%",
       "tags": [
@@ -167,7 +182,11 @@
         "FastAPI",
         "Evals"
       ],
-      "repo": "https://github.com/saathvik-codes/switchboard-ai"
+      "repo": "https://github.com/saathvik-codes/switchboard-ai",
+      "concepts": [
+        "Machine learning & NLP",
+        "LLMs & agents"
+      ]
     },
     {
       "index": "05",
@@ -177,9 +196,9 @@
       "year": "2026",
       "accent": "#b45309",
       "question": "How can non-technical analysts query 1M+ retail rows safely in natural language?",
-      "answer": "Every LLM-generated query runs through a strict read-only SQL AST guard (blocking all mutations) with automatic schema self-repair over DuckDB.",
+      "answer": "Every generated query has to pass a read-only guard before it runs: one statement, SELECT or WITH only, no write or DDL keywords. If the SQL fails, the error goes back to the model to repair, up to two times.",
       "architecture": "Natural-language analytics engine over 1M+ UK retail transactions in DuckDB with iterative SQL repair and hard read-only execution boundaries exposed via FastAPI + React.",
-      "proofMetric": "1,041,670 real retail rows · read-only SQL guard · Live",
+      "proofMetric": "1,041,670 real retail rows · read-only SQL guard · SQL always shown",
       "tags": [
         "Python",
         "LangChain",
@@ -189,7 +208,12 @@
         "SQL Guard"
       ],
       "repo": "https://github.com/saathvik-codes/querymind",
-      "live": "https://querymind-eta-six.vercel.app"
+      "live": "https://querymind-eta-six.vercel.app",
+      "concepts": [
+        "LLMs & agents",
+        "Data & analytics",
+        "Security & access"
+      ]
     },
     {
       "index": "06",
@@ -199,9 +223,9 @@
       "year": "2026",
       "accent": "#be123c",
       "question": "When top-line revenue looks flat, where is repeat customer retention slipping?",
-      "answer": "Recency-Frequency-Monetary cohort segmentation in DuckDB pinpoints Champions cooling off months before churn shows up in total revenue.",
+      "answer": "RFM scoring and cohort retention show who is going quiet before it reaches total revenue: £3.5M sits with repeat buyers who are well past their usual ordering rhythm.",
       "architecture": "End-to-end customer intelligence pipeline transforming two years of UCI Online Retail II invoices via pandas + DuckDB into cohort retention matrices and Next.js + Recharts views.",
-      "proofMetric": "£17.7M revenue · 36,969 orders segmented · Live on Vercel",
+      "proofMetric": "£17.7M revenue · 36,969 orders · 5,878 customers segmented",
       "tags": [
         "Python",
         "pandas",
@@ -210,37 +234,67 @@
         "Recharts"
       ],
       "repo": "https://github.com/saathvik-codes/pulse-customer-intelligence",
-      "live": "https://pulse-intel-red.vercel.app"
+      "live": "https://pulse-intel-red.vercel.app",
+      "concepts": [
+        "Data & analytics",
+        "Full-stack & web"
+      ]
     },
     {
       "index": "07",
       "slug": "hybrid-llm-rbac",
-      "title": "Hybrid Gateway & RBAC",
-      "category": "AI Infra · Security",
+      "title": "Hybrid LLM Gateway & RBAC",
+      "category": "AI Infra · AWS",
       "year": "2026",
       "accent": "#047857",
       "question": "How do you cut cloud LLM spend while enforcing strict role-based data boundaries?",
-      "answer": "Answer repeated queries from a cosine-similarity semantic cache, route new prompts across local Ollama and Gemini, and bind retrieval to SQLite role ACLs with PII redaction.",
-      "architecture": "Two companion repositories: a FastAPI Hybrid LLM Router with semantic vector caching and a Multi-Agent RBAC Workflow Engine with output PII guardrails.",
-      "proofMetric": "Semantic cache · local-first routing · role-scoped RAG with PII guard",
+      "answer": "Answer repeat questions from a semantic cache, send simple prompts to a local model and hard ones to Gemini, and fail over both ways within a daily budget. The companion repo filters retrieval by role, so restricted text never reaches a lower-clearance user.",
+      "architecture": "FastAPI core served over REST, gRPC and an MCP tool server. Runs on AWS Lambda with a DynamoDB-backed cache; Redis, Prometheus metrics and Kubernetes manifests included. The companion engine adds role-scoped RAG, prompt-injection checks and PII redaction.",
+      "proofMetric": "Cache lookup 1,334 ms → 1 ms over 5,000 entries · 61 tests in CI",
       "tags": [
+        "Python",
         "FastAPI",
+        "AWS Lambda",
+        "DynamoDB",
+        "gRPC",
+        "Redis",
         "Ollama",
-        "Gemini",
-        "SQLite RBAC",
-        "Cosine Cache",
-        "PII Guard"
+        "Gemini"
       ],
       "repo": "https://github.com/saathvik-codes/hybrid-llm-gateway",
       "companionRepo": {
         "label": "RBAC Repo",
         "url": "https://github.com/saathvik-codes/multi-agent-rbac-workflow"
-      }
+      },
+      "concepts": [
+        "LLMs & agents",
+        "Cloud & DevOps",
+        "Security & access",
+        "Distributed systems"
+      ]
     }
   ],
   "archiveProjects": [
     {
-      "title": "ClaimFlow — Prior-Authorization Platform",
+      "title": "Olist: E-Commerce Analytics",
+      "category": "AI / ML & Data",
+      "summary": "Late orders average 2.27 stars against 4.29 for on-time ones. A DuckDB star schema over 99,441 orders, 13 SQL analyses, a Power BI model with 38 DAX measures, and a copy queried from S3 with Athena.",
+      "stack": [
+        "SQL",
+        "Python",
+        "DuckDB",
+        "Power BI",
+        "AWS Athena"
+      ],
+      "repo": "https://github.com/saathvik-codes/olist-ecommerce-analytics",
+      "concepts": [
+        "Data & analytics",
+        "Databases & storage",
+        "Cloud & DevOps"
+      ]
+    },
+    {
+      "title": "ClaimFlow: Prior-Authorization Platform",
       "category": "AI / ML & Data",
       "summary": "Predicts which insurance claims are likely to be denied and explains why. GPT-4o-mini pulls ICD-10 and CPT codes out of clinical notes, with a regex fallback when it fails. Covered by 20 tests.",
       "stack": [
@@ -249,10 +303,15 @@
         "Redis",
         "scikit-learn",
         "Prometheus"
+      ],
+      "concepts": [
+        "Machine learning & NLP",
+        "Security & access",
+        "Databases & storage"
       ]
     },
     {
-      "title": "CareerFlow — Multi-Agent Application Compiler",
+      "title": "CareerFlow: Multi-Agent Application Compiler",
       "category": "AI / ML & Data",
       "summary": "Built for Google Cloud × AIM Code Kitchen S01 (Track 3). A set of agents that drafts tailored application documents, using only the data each user is allowed to see.",
       "stack": [
@@ -261,10 +320,14 @@
         "RBAC",
         "Full-Stack"
       ],
-      "repo": "https://github.com/saathvik-codes/careerflow"
+      "repo": "https://github.com/saathvik-codes/careerflow",
+      "concepts": [
+        "LLMs & agents",
+        "Security & access"
+      ]
     },
     {
-      "title": "AutoVista AI — Valuation & Hot-Swap MLOps",
+      "title": "AutoVista AI: Valuation & Hot-Swap MLOps",
       "category": "AI / ML & Data",
       "summary": "Prices used cars with gradient boosting, 46% lower error than the baseline. A retrained model can be swapped in without taking the API down.",
       "stack": [
@@ -273,10 +336,14 @@
         "FastAPI",
         "MongoDB"
       ],
-      "repo": "https://github.com/saathvik-codes/autovista-ai"
+      "repo": "https://github.com/saathvik-codes/autovista-ai",
+      "concepts": [
+        "Machine learning & NLP",
+        "Full-stack & web"
+      ]
     },
     {
-      "title": "Road Hazard CV — YOLOv8 Segmentation",
+      "title": "Road Hazard CV: YOLOv8 Segmentation",
       "category": "AI / ML & Data",
       "summary": "Finds potholes and road damage in photos with a fine-tuned YOLOv8 model, then pins them on Google Maps by severity. Upload to map in under 30 seconds.",
       "stack": [
@@ -286,10 +353,14 @@
         "React",
         "SQLite"
       ],
-      "repo": "https://github.com/saathvik-codes/road-hazard-monitoring-system"
+      "repo": "https://github.com/saathvik-codes/road-hazard-monitoring-system",
+      "concepts": [
+        "Machine learning & NLP",
+        "Full-stack & web"
+      ]
     },
     {
-      "title": "RouteForge — Supply Chain LP Optimizer",
+      "title": "RouteForge: Supply Chain LP Optimizer",
       "category": "AI / ML & Data",
       "summary": "Forecasts demand from UK and EU e-commerce orders with statsmodels, then uses linear programming (PuLP) to decide where stock should ship from.",
       "stack": [
@@ -298,10 +369,14 @@
         "PuLP",
         "Optimization"
       ],
-      "repo": "https://github.com/saathvik-codes/routeforge"
+      "repo": "https://github.com/saathvik-codes/routeforge",
+      "concepts": [
+        "Data & analytics",
+        "Machine learning & NLP"
+      ]
     },
     {
-      "title": "TruthLens AI — Misinformation Triage",
+      "title": "TruthLens AI: Misinformation Triage",
       "category": "AI / ML & Data",
       "summary": "Checks a post's text and images for signs of misinformation and explains each score with the evidence it found.",
       "stack": [
@@ -311,7 +386,11 @@
         "Next.js"
       ],
       "repo": "https://github.com/saathvik-codes/truthlens-ai",
-      "live": "https://truthlens-ai-two.vercel.app"
+      "live": "https://truthlens-ai-two.vercel.app",
+      "concepts": [
+        "Machine learning & NLP",
+        "Full-stack & web"
+      ]
     },
     {
       "title": "RAG Document Assistant",
@@ -324,7 +403,11 @@
         "FastAPI",
         "Docker"
       ],
-      "repo": "https://github.com/saathvik-codes/RAG-Document-Assistant"
+      "repo": "https://github.com/saathvik-codes/RAG-Document-Assistant",
+      "concepts": [
+        "LLMs & agents",
+        "Machine learning & NLP"
+      ]
     },
     {
       "title": "Spring Boot Service Collection",
@@ -337,10 +420,15 @@
         "MongoDB",
         "Docker"
       ],
-      "repo": "https://github.com/saathvik-codes"
+      "repo": "https://github.com/saathvik-codes",
+      "concepts": [
+        "Full-stack & web",
+        "Databases & storage",
+        "Security & access"
+      ]
     },
     {
-      "title": "HabitLoop — Offline-First Android App",
+      "title": "HabitLoop: Offline-First Android App",
       "category": "Full-Stack & Mobile",
       "summary": "A habit tracker for Android that keeps your data on the phone (Room), with weekly insights and optional Firebase sync.",
       "stack": [
@@ -349,10 +437,13 @@
         "Room DB",
         "Firebase"
       ],
-      "repo": "https://github.com/saathvik-codes/HabitLoop"
+      "repo": "https://github.com/saathvik-codes/HabitLoop",
+      "concepts": [
+        "Mobile"
+      ]
     },
     {
-      "title": "SpiceTrail — Full-Stack Recipe Discovery",
+      "title": "SpiceTrail: Full-Stack Recipe Discovery",
       "category": "Full-Stack & Mobile",
       "summary": "Search recipes, save them into collections and come back to them later. Next.js front end, Express and MongoDB behind it.",
       "stack": [
@@ -363,7 +454,10 @@
         "Docker"
       ],
       "repo": "https://github.com/saathvik-codes/SpiceTrail-Recipe-Finder",
-      "live": "https://spice-trail-zeta.vercel.app/"
+      "live": "https://spice-trail-zeta.vercel.app/",
+      "concepts": [
+        "Full-stack & web"
+      ]
     }
   ],
   "certifications": [
@@ -390,10 +484,10 @@
       "brand": "nptel"
     },
     {
-      "title": "NPTEL Elite — Cloud Computing (12 Weeks)",
+      "title": "NPTEL Elite · Cloud Computing (12 Weeks)",
       "issuer": "IIT Kharagpur · Ministry of Education",
       "date": "Jan–Apr 2026",
-      "detail": "81% Consolidated Score (25/25 Assignments, 55.85/75 Exam · 4 Credits)",
+      "detail": "81% consolidated score (25/25 assignments, 55.85/75 exam · 4 credits)",
       "credentialId": "NPTEL26CS55S1056201365",
       "verifyUrl": "https://nptel.ac.in/noc/E_Certificate/NPTEL26CS55S105620136504202281",
       "accent": "#b45309",
@@ -468,32 +562,39 @@
   ],
   "education": [
     {
-      "degree": "B.Tech — Computer Science & Engineering",
+      "degree": "B.Tech, Computer Science & Engineering",
       "institution": "Indian Institute of Information Technology, Design & Manufacturing (IIITDM) Kurnool",
       "period": "Aug 2023 – May 2027",
-      "metric": "CGPA 8.2 / 10.0",
+      "metric": "Graduating May 2027",
       "coursework": "Data Structures & Algorithms · OOP · DBMS · Operating Systems · Computer Networks · Distributed Systems"
     },
     {
-      "degree": "Higher Secondary (Class XII) & Secondary (Class X)",
+      "degree": "Class XII (Intermediate)",
       "institution": "Valley Oak Junior College, Hyderabad",
       "period": "2021 – 2023",
-      "metric": "98.8% (XII) · 10.0 GPA (X)",
-      "coursework": "Mathematics, Physics & Analytical Foundations"
+      "metric": "98.8%",
+      "coursework": "Mathematics and Physics"
+    },
+    {
+      "degree": "Class X",
+      "institution": "K.K.R.'s Gowtham Concept School, Hyderabad",
+      "period": "2021",
+      "metric": "10.0 GPA",
+      "coursework": ""
     }
   ],
   "journey": [
     {
       "id": "j-school",
       "when": "2021 – 2023",
-      "title": "Class X & XII",
-      "org": "Valley Oak Junior College",
+      "title": "Class X and XII",
+      "org": "Gowtham Concept School, then Valley Oak Junior College",
       "place": "Hyderabad",
       "coords": [
         17.385,
         78.4867
       ],
-      "body": "98.8% in Class XII and a 10.0 GPA in Class X. Mathematics and physics first, code soon after."
+      "body": "10.0 GPA in Class X, 98.8% in Class XII. Mathematics and physics first, code soon after."
     },
     {
       "id": "j-iiitdm",
@@ -505,7 +606,12 @@
         15.8281,
         78.0373
       ],
-      "body": "CGPA 8.2 / 10. Data structures, operating systems, networks, DBMS and distributed systems."
+      "body": "Data structures, operating systems, networks, DBMS and distributed systems, with projects and three internships alongside.",
+      "also": [
+        "NPTEL Elite in Cloud Computing (IIT Kharagpur), 81%",
+        "Flipkart GRiD 8.0 national semi-finalist",
+        "Google Cloud skill badges, graded in live labs"
+      ]
     },
     {
       "id": "j-aimaster",
@@ -550,11 +656,11 @@
     },
     {
       "label": "AI, Voice & Data",
-      "items": "OpenAI · Vapi Voice AI · Deepgram · ElevenLabs · LangChain · HuggingFace · FAISS · DuckDB · scikit-learn"
+      "items": "OpenAI · LangChain · HuggingFace · RAG & evals · Vapi Voice AI · Deepgram · ElevenLabs · scikit-learn · PySpark · Power BI"
     },
     {
       "label": "Databases & Infra",
-      "items": "PostgreSQL · MySQL · MongoDB · Redis · SQLite WAL · Docker · AWS · CI/CD · Prometheus · Linux"
+      "items": "PostgreSQL · MySQL · MongoDB · Redis · SQLite · DuckDB · Docker · Kubernetes · AWS (Lambda, DynamoDB) · Google Cloud · CI/CD · Prometheus · Linux"
     },
     {
       "label": "CS Foundations",
@@ -650,7 +756,7 @@
       "href": "https://linkedin.com/in/saathvik-kalepu-17041228b"
     },
     {
-      "label": "LeetCode (350+ Solved)",
+      "label": "LeetCode (350+ solved)",
       "short": "LeetCode",
       "handle": "leetcode.com/u/Sunny550",
       "href": "https://leetcode.com/u/Sunny550/"
