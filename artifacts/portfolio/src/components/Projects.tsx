@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { BookOpen, ExternalLink, Filter, Github } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { archiveProjects, flagshipProjects, numberWord, visualBuilds } from "@/data/portfolioData";
+import { setParam, slug, useParam } from "@/lib/focus";
+import ClusterLab from "./ClusterLab";
 import Illustration from "./Illustration";
 import { ChapterHead, IconLink, Mark, Reveal } from "./primitives";
 import { TechList } from "./TechIcon";
@@ -16,16 +18,13 @@ const caption: Record<string, string> = {
   "hybrid-llm-rbac": "who gets to see what",
 };
 
-const cats = ["All", "Systems & Backend", "AI / ML & Data", "Full-Stack & Mobile"] as const;
-
-function Page({ i }: { i: number }) {
-  const p = flagshipProjects[i];
+function Page({ p, i }: { p: (typeof flagshipProjects)[number]; i: number }) {
   const reduce = useReducedMotion();
   const flip = i % 2 === 1;
   const tilt = flip ? 2.2 : -2.2;
 
   return (
-    <article className={`grid items-center gap-10 lg:gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+    <article id={`p-${p.slug}`} className={`grid scroll-mt-24 items-center gap-10 lg:gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
       {/* Polaroid */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: -40, rotate: tilt * 4 }}
@@ -69,8 +68,21 @@ function Page({ i }: { i: number }) {
 }
 
 export default function Projects() {
-  const [cat, setCat] = useState<(typeof cats)[number]>("All");
-  const list = archiveProjects.filter((p) => cat === "All" || p.category === cat);
+  const focus = useParam("focus");
+  // Subjects come from the projects themselves, most covered first.
+  const concepts = useMemo(() => {
+    const count = new Map<string, number>();
+    [...flagshipProjects, ...archiveProjects].forEach((p) => p.concepts?.forEach((c) => count.set(c, (count.get(c) ?? 0) + 1)));
+    return [...count].sort((a, b) => b[1] - a[1]);
+  }, []);
+  const concept = concepts.find(([c]) => slug(c) === focus)?.[0];
+  const has = (p: { concepts?: string[] }) => !concept || !!p.concepts?.includes(concept);
+  const flagship = flagshipProjects.filter(has);
+  const list = archiveProjects.filter(has);
+  const [all, setAll] = useState(false);
+  const short = !concept && !all && list.length > 6;
+  const total = flagshipProjects.length + archiveProjects.length;
+  const chip = (on: boolean) => `inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm ${on ? "border-ink bg-ink text-paper" : "border-hairline bg-paper text-muted hover:border-ink hover:text-ink"}`;
 
   return (
     <section id="projects" className="py-24 sm:py-32 border-t border-hairline bg-surface">
@@ -82,26 +94,37 @@ export default function Projects() {
           lede="Pages from the build log: the question someone asked, what I made to answer it, and the number that proves it works."
         />
 
-        <div className="mt-20 space-y-28 lg:space-y-36">
-          {flagshipProjects.map((p, i) => <Page key={p.slug} i={i} />)}
+        <div className="mt-12">
+          <p id="concept-label" className="inline-flex items-center gap-2 text-sm text-muted"><Filter size={15} aria-hidden /> Show me projects about</p>
+          <div role="group" aria-labelledby="concept-label" className="mt-3 flex flex-wrap gap-2">
+            <button onClick={() => setParam("focus", "")} aria-pressed={!concept} className={chip(!concept)}>Everything <span className="tabular-nums opacity-60">{total}</span></button>
+            {concepts.map(([c, n]) => (
+              <button key={c} onClick={() => setParam("focus", concept === c ? "" : slug(c))} aria-pressed={concept === c} className={chip(concept === c)}>
+                {c} <span className="tabular-nums opacity-60">{n}</span>
+              </button>
+            ))}
+          </div>
+          <p role="status" className="sr-only">{flagship.length + list.length} projects shown</p>
         </div>
 
+        {flagship.length > 0 && (
+          <div className="mt-20 space-y-28 lg:space-y-36">
+            {flagship.map((p, i) => (
+              <div key={p.slug} className="space-y-20">
+                <Page p={p} i={i} />
+                {p.slug === "quorumdb" && <ClusterLab />}
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Index cards */}
-        <div className="mt-32">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h3 className="font-serif text-3xl text-ink">More from the drawer</h3>
-            <div role="group" aria-label="Filter" className="flex flex-wrap items-center gap-2">
-              <Filter size={15} aria-hidden className="text-faint" />
-              {cats.map((c) => (
-                <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-                  className={`rounded-full border px-3 py-1 text-sm ${cat === c ? "border-ink bg-ink text-paper" : "border-hairline text-muted hover:border-ink hover:text-ink"}`}>
-                  {c}
-                </button>
-              ))}
-            </div>
+        {list.length > 0 && <div className={flagship.length ? "mt-32" : "mt-16"}>
+          <Reveal>
+            <h3 className="font-serif text-3xl text-ink">{concept ? `Also about ${/^[A-Z]{2}/.test(concept) ? concept : concept.toLowerCase()}` : "More from the drawer"}</h3>
           </Reveal>
           <motion.ul layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p, k) => (
+            {(short ? list.slice(0, 6) : list).map((p, k) => (
               <motion.li layout key={p.title}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: k * 0.03 }}
                 className={`relative bg-paper border border-hairline p-5 pt-6 shadow-[3px_4px_0_rgba(34,29,23,.06)] ${k % 3 === 1 ? "rotate-[0.6deg]" : k % 3 === 2 ? "-rotate-[0.5deg]" : ""}`}
@@ -117,10 +140,15 @@ export default function Projects() {
               </motion.li>
             ))}
           </motion.ul>
-        </div>
+          {short && (
+            <button onClick={() => setAll(true)} className="mt-8 rounded-sm border border-hairline bg-paper px-5 py-3 text-sm font-medium text-ink hover:border-ink">
+              Open the other {list.length - 6}
+            </button>
+          )}
+        </div>}
 
         {/* Studio */}
-        <div className="mt-28">
+        {!concept && <div className="mt-28">
           <Reveal>
             <h3 className="font-serif text-3xl text-ink">Interface studio</h3>
             <p className="mt-3 max-w-2xl text-muted">Front-end work I do under the name Saathvik Visuals, mostly for small businesses and cultural projects.</p>
@@ -139,7 +167,7 @@ export default function Projects() {
               </motion.li>
             ))}
           </ul>
-        </div>
+        </div>}
       </div>
     </section>
   );

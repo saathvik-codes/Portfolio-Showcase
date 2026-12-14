@@ -1,7 +1,8 @@
 import { certifications, communityAndHackathons } from "@/data/portfolioData";
 import CloudBadges from "./CloudBadges";
 import Illustration from "./Illustration";
-import { Award, BadgeCheck, CalendarDays, Trophy, Users } from "lucide-react";
+import Lottie from "./Lottie";
+import { BadgeCheck, CalendarDays, Trophy, Users } from "lucide-react";
 import { ChapterHead, IconLink, Mark, Reveal } from "./primitives";
 
 export default function Credentials() {
@@ -96,7 +97,7 @@ function Hackathons() {
               <div className="ticket-stub relative flex items-center justify-center border-t border-dashed border-paper/25 px-10 py-9 md:border-l md:border-t-0">
                 <div className="stamp grid h-40 w-40 place-items-center rounded-full border-2 border-accent text-center transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-[1.03]">
                   <div className="px-3">
-                    <Award size={22} aria-hidden className="mx-auto text-accent" />
+                    <Lottie name="trophy" loop={false} replayOnHover className="mx-auto h-14 w-14" />
                     <p className="mt-2 font-serif text-[1.3rem] leading-[1.05] text-paper">{featured.result ?? "Finalist"}</p>
                   </div>
                 </div>

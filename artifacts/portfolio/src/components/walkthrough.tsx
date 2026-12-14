@@ -9,6 +9,7 @@ export const useChapter = () => useContext(ChapterCtx);
 
 const typing = () => {
   const el = document.activeElement;
+  if (document.querySelector("[role=dialog]")) return true;
   return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || (el as HTMLElement).isContentEditable);
 };
 

@@ -27,7 +27,7 @@ function replaceArray<T>(target: T[], next: unknown) {
 }
 
 async function loadProfile() {
-  const res = await timeout(fetch(CONTENT_URL, { cache: "no-cache" }), 2500);
+  const res = await timeout(fetch(CONTENT_URL, { cache: "no-cache" }), 1500);
   if (!res.ok) throw new Error(`content ${res.status}`);
   const json = (await res.json()) as Record<string, unknown>;
   if (json.profile && typeof json.profile === "object") Object.assign(data.profile, json.profile);
@@ -38,7 +38,7 @@ async function loadProfile() {
 }
 
 async function loadBadges() {
-  const res = await timeout(fetch("/api/badges"), 2500);
+  const res = await timeout(fetch("/api/badges"), 1500);
   if (!res.ok) throw new Error(`badges ${res.status}`);
   const { badges } = (await res.json()) as { badges: { title: string; issued: string; id: string; image: string }[] };
   replaceArray(data.cloudBadges, badges.map(data.toBadge));

@@ -3,6 +3,7 @@ import { CircleAlert, CircleCheck, LoaderCircle, Mail, Phone, Send } from "lucid
 import { useState, type FormEvent } from "react";
 import { profile } from "@/data/portfolioData";
 import Illustration from "./Illustration";
+import Lottie from "./Lottie";
 import { ChapterHead, IconLink, Mark, Reveal, SocialRow } from "./primitives";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -82,6 +83,16 @@ export default function Contact() {
           transition={{ type: "spring", stiffness: 60, damping: 15 }}
           className="relative mt-14 grid border border-hairline bg-[#fbf6ea] shadow-[0_24px_50px_-30px_rgba(34,29,23,.55)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
         >
+          {status === "sent" && (
+            <div className="absolute inset-0 z-10 grid place-items-center bg-[#fbf6ea] p-6 text-center">
+              <div>
+                <Lottie name="sent" loop={false} className="mx-auto h-40 w-40" />
+                <p role="status" className="display text-3xl text-ink">It&rsquo;s in the post.</p>
+                <p className="mt-2 text-muted">A confirmation is on its way to your inbox.</p>
+                <button onClick={() => setStatus("idle")} className="mt-6 text-sm font-medium text-ink underline decoration-hairline underline-offset-4 hover:text-accent">Write another</button>
+              </div>
+            </div>
+          )}
           <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-10 md:border-r md:border-dashed md:border-ink/20">
             <div className="hidden" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <p className="hand text-3xl text-ink">Dear Saathvik,</p>
@@ -125,6 +136,7 @@ export default function Contact() {
                 <p key={l} className="hand border-b border-ink/20 pb-1 text-2xl text-ink">{l}</p>
               ))}
             </div>
+            <Lottie name="coffee" loop={false} replayOnHover className="mx-auto h-24 w-24" />
             <div className="mt-auto space-y-2 text-sm">
               <p className="text-faint">Or skip the post:</p>
               <IconLink href={`mailto:${profile.email}`} icon={Mail}>{profile.email}</IconLink><br />

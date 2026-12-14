@@ -40,10 +40,10 @@ export default function CloudBadges() {
               <img
                 src={b.image}
                 alt=""
-                width={96}
-                height={96}
+                width={176}
+                height={176}
                 loading="lazy"
-                className="h-20 w-20 sm:h-24 sm:w-24 object-contain transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-3deg]"
+                className="h-32 w-32 sm:h-44 sm:w-44 object-contain transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-3deg]"
               />
               <span className="text-[.85rem] leading-snug text-ink group-hover:text-accent">{b.title}</span>
               <span className="mt-auto inline-flex items-center gap-1 text-xs text-faint">

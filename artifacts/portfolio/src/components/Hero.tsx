@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, FileText, MapPin } from "lucide-react";
+import { ArrowDown, FileText, MapPin, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { currentRole, heroStats, profile } from "@/data/portfolioData";
 import Illustration from "./Illustration";
@@ -25,7 +25,7 @@ function useScramble(text: string) {
   return out;
 }
 
-export default function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
+export default function Hero({ onNavigate, onStory }: { onNavigate: (id: string) => void; onStory: () => void }) {
   const greeting = useScramble(GREETING);
   const { scrollY } = useScroll();
   const reduce = useReducedMotion();
@@ -49,8 +49,11 @@ export default function Hero({ onNavigate }: { onNavigate: (id: string) => void 
               <MapPin size={15} strokeWidth={1.8} aria-hidden /> {profile.location} · {profile.availability}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button onClick={() => onNavigate("about")} className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-accent">
-                Open the scrapbook <ArrowDown size={16} aria-hidden />
+              <button onClick={onStory} className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-accent">
+                <Play size={15} aria-hidden className="fill-current" /> Play the story <span className="text-paper/70">1 min</span>
+              </button>
+              <button onClick={() => onNavigate("brief")} className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-surface px-5 py-3 text-sm font-medium text-ink hover:border-ink">
+                I&rsquo;m hiring <ArrowDown size={16} aria-hidden />
               </button>
               <a href={profile.resumePath} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-surface px-5 py-3 text-sm font-medium text-ink hover:border-ink">
                 <FileText size={16} strokeWidth={1.8} aria-hidden /> Resume
@@ -68,7 +71,10 @@ export default function Hero({ onNavigate }: { onNavigate: (id: string) => void 
             >
               <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-[#efe3c4]/85" />
               <Illustration name="hero-convo.jpg" alt="Saathvik sketching a system diagram with a founder over coffee" ratio="1 / 1" parallax={false} priority />
-              <p className="hand absolute bottom-3 inset-x-0 text-center text-2xl text-muted">most projects start like this</p>
+              <button onClick={onStory} aria-label="Play the story" className="group absolute inset-3 bottom-14 grid place-items-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-accent text-white shadow-[0_6px_0_rgba(142,63,31,.9)] transition-transform group-hover:translate-y-[2px] group-hover:scale-105"><Play size={24} aria-hidden className="ml-1 fill-current" /></span>
+              </button>
+              <p className="hand absolute bottom-3 inset-x-0 text-center text-2xl text-muted">what happens when it breaks?</p>
             </motion.div>
           </Reveal>
         </div>
