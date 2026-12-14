@@ -104,8 +104,8 @@ export const socialLinks = [
   {
     label: "Instagram",
     short: "Instagram",
-    handle: "@itz._.sunnyyy18",
-    href: "https://www.instagram.com/itz._.sunnyyy18/",
+    handle: "@sunny__fr18",
+    href: "https://www.instagram.com/sunny__fr18/",
   },
 ];
 
