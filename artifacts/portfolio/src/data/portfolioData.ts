@@ -128,8 +128,8 @@ export const socialLinks = [
   {
     "label": "Instagram",
     "short": "Instagram",
-    "handle": "@sunnyfr__18",
-    "href": "https://www.instagram.com/sunnyfr__18/"
+    "handle": "@sunny__fr18",
+    "href": "https://www.instagram.com/sunny__fr18/"
   }
 ];
 
