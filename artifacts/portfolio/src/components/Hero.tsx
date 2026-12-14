@@ -53,7 +53,7 @@ export default function Hero({ onNavigate, onStory }: { onNavigate: (id: string)
                 <Play size={15} aria-hidden className="fill-current" /> Play the story <span className="text-paper/70">1 min</span>
               </button>
               <button onClick={() => onNavigate("brief")} className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-surface px-5 py-3 text-sm font-medium text-ink hover:border-ink">
-                I&rsquo;m hiring <ArrowDown size={16} aria-hidden />
+                Hire me <ArrowDown size={16} aria-hidden />
               </button>
               <a href={profile.resumePath} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-surface px-5 py-3 text-sm font-medium text-ink hover:border-ink">
                 <FileText size={16} strokeWidth={1.8} aria-hidden /> Resume

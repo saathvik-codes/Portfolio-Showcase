@@ -76,8 +76,8 @@ export default function QuickLook({ onNavigate }: { onNavigate: (id: string) => 
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <a href={role.resume} download className="inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-medium text-white hover:bg-ink">
-                      <FileDown size={16} aria-hidden /> {role.label} resume
+                    <a href={role.resume} download="Saathvik_Kalepu_Resume.pdf" className="inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-medium text-white hover:bg-ink">
+                      <FileDown size={16} aria-hidden /> Resume
                     </a>
                     <button onClick={() => openProject()} className="group inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent">
                       All {role.concept.toLowerCase().replace("llms", "LLMs")} projects <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />

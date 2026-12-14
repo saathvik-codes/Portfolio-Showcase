@@ -17,3 +17,5 @@ Downloaded from LottieFiles, recoloured to the site palette and trimmed. Each fi
 | coffee.json | https://lottiefiles.com/animations/coffee-cup-YeIvrFlLKs | Archisha Rana |
 | train.json | https://lottiefiles.com/animations/train-YxxjAyv5M4 | Monika Müller |
 | data.json | https://lottiefiles.com/animations/data-analysis-3cQbGRHECG | ant sefsdfs |
+| scooter.json | https://lottiefiles.com/animations/scooter-d72sIa1LQJ | Priyanshu Rijhwani |
+| parcel.json | https://lottiefiles.com/animations/opening-cardboard-box-4xUjET6ObB | Alexander Rozhkov Rozhkov |

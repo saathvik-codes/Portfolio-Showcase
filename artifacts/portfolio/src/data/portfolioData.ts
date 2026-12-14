@@ -128,8 +128,8 @@ export const socialLinks = [
   {
     "label": "Instagram",
     "short": "Instagram",
-    "handle": "@itz._.sunnyyy18",
-    "href": "https://www.instagram.com/itz._.sunnyyy18/"
+    "handle": "@sunnyfr__18",
+    "href": "https://www.instagram.com/sunnyfr__18/"
   }
 ];
 
@@ -796,7 +796,7 @@ export const certifications: CertificationItem[] = [
 
 export const communityAndHackathons: {
   label: string; sub: string; kind?: "hackathon" | "community"; result?: string; event?: string; org?: string;
-  tagline?: string; date?: string; verifyUrl?: string; highlight?: boolean;
+  tagline?: string; date?: string; verifyUrl?: string; highlight?: boolean; steps?: string[];
 }[] = [
   {
     label: "Flipkart GRiD 8.0: National Semi-Finalist",
@@ -809,6 +809,7 @@ export const communityAndHackathons: {
     sub: "Flipkart's national engineering challenge for students. Cleared the online rounds to reach the national semi-finals, representing IIITDM Kurnool.",
     verifyUrl: "/certificates/flipkart-grid-8-semifinalist.pdf",
     highlight: true,
+    steps: ["Online rounds cleared", "National semi-finals reached", "Certificate issued"],
   },
   {
     label: "Google Cloud × AIM Code Kitchen S01 (Track 3)",

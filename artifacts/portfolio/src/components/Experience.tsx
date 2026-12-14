@@ -226,8 +226,8 @@ export default function Experience() {
         />
 
         <div className="mt-14 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-10 lg:gap-16">
-          {/* Map: sticky on every screen size so it always follows the timeline */}
-          <div className="lg:order-2 sticky top-[66px] lg:top-28 z-10 h-64 sm:h-72 lg:h-[calc(100vh-10rem)] -mx-5 sm:mx-0 bg-paper pb-3 lg:pb-0">
+          {/* Map: sticky so it follows the timeline, except on a phone held sideways, where it would cover the text */}
+          <div className="lg:order-2 sticky max-lg:[@media(max-height:500px)]:static top-[66px] lg:top-28 z-10 h-64 sm:h-72 lg:h-[calc(100vh-10rem)] -mx-5 sm:mx-0 bg-paper pb-3 lg:pb-0">
             <JourneyMap active={active} stops={stops} onPick={pick} riding={riding} onRide={() => { if (!riding) pick(active >= stops.length ? 0 : active); setRiding((r) => !r); }} />
           </div>
 
