@@ -678,7 +678,12 @@
       "date": "Sep 2026",
       "sub": "Flipkart's national engineering challenge for students. Cleared the online rounds to reach the national semi-finals, representing IIITDM Kurnool.",
       "verifyUrl": "/certificates/flipkart-grid-8-semifinalist.pdf",
-      "highlight": true
+      "highlight": true,
+      "steps": [
+        "Online rounds cleared",
+        "National semi-finals reached",
+        "Certificate issued"
+      ]
     },
     {
       "label": "Google Cloud × AIM Code Kitchen S01 (Track 3)",
@@ -770,8 +775,8 @@
     {
       "label": "Instagram",
       "short": "Instagram",
-      "handle": "@itz._.sunnyyy18",
-      "href": "https://www.instagram.com/itz._.sunnyyy18/"
+      "handle": "@sunnyfr__18",
+      "href": "https://www.instagram.com/sunnyfr__18/"
     }
   ]
 }
