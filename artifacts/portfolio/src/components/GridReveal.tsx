@@ -17,7 +17,7 @@ const CONFETTI = Array.from({ length: 34 }, (_, i) => {
   const a = -Math.PI / 2 + ((i / 33) - 0.5) * 2.5, r = 190 + ((i * 67) % 190);
   return {
     x: Math.cos(a) * r * 1.6, y: Math.sin(a) * r, turn: (i % 2 ? 1 : -1) * (200 + (i * 53) % 360),
-    color: ["#ffe51a", "#fff6cf", "#1a56d6", "#ffffff"][i % 4], delay: (i % 6) * 0.025, round: i % 5 === 0,
+    color: ["#ffe51a", "#fff6cf", "#8fc0ff", "#ffffff"][i % 4], delay: (i % 6) * 0.025, round: i % 5 === 0,
   };
 });
 
@@ -71,7 +71,7 @@ export default function GridReveal({ event }: { event: Event }) {
                       initial={false} animate={{ scaleX: done ? 1 : 0 }}
                       transition={done && !reduce ? { duration: 0.5, delay: 0.9 + i * 0.4 } : { duration: 0 }} />
                   )}
-                  <motion.span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ffe51a] text-[#a50a4c]"
+                  <motion.span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#ffe51a] text-[#002a86]"
                     initial={false} animate={{ scale: done ? 1 : 0 }}
                     transition={done && !reduce ? { type: "spring", stiffness: 420, damping: 17, delay: 0.8 + i * 0.4 } : { duration: 0 }}>
                     <Check size={14} strokeWidth={3} />
@@ -85,7 +85,7 @@ export default function GridReveal({ event }: { event: Event }) {
           <motion.div {...rise(5)} className="mt-9 flex flex-wrap items-center gap-3">
             {event.verifyUrl && (
               <a href={event.verifyUrl} target="_blank" rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-[#ffe51a] px-5 py-3 text-sm font-semibold text-[#4d0323] transition-transform hover:scale-[1.04]">
+                className="inline-flex items-center gap-2 rounded-full bg-[#ffe51a] px-5 py-3 text-sm font-semibold text-[#06256e] transition-transform hover:scale-[1.04]">
                 <BadgeCheck size={16} aria-hidden /> View certificate
               </a>
             )}
@@ -104,9 +104,9 @@ export default function GridReveal({ event }: { event: Event }) {
           whileHover={reduce ? undefined : { rotate: 0, scale: 1.03 }}>
           <div className="coupon h-full px-8 pb-7 pt-9 text-center">
             <Lottie key={run} name="trophy" loop={false} playing={done} replayOnHover className="mx-auto -my-6 h-44 w-44" />
-            <p className="mt-4 text-lg font-semibold text-[#a50a4c]">{first}</p>
-            <p className="text-[2rem] font-bold leading-[1.02] tracking-tight text-[#c80d5c]">{last.join(" ")}</p>
-            <p className="mt-6 border-t-2 border-dashed border-[#c80d5c]/30 pt-5 text-sm font-medium text-[#6b2a44]">{name}</p>
+            <p className="mt-4 text-lg font-semibold text-[#002a86]">{first}</p>
+            <p className="text-[2rem] font-bold leading-[1.02] tracking-tight text-[#0a46c2]">{last.join(" ")}</p>
+            <p className="mt-6 border-t-2 border-dashed border-[#0a46c2]/30 pt-5 text-sm font-medium text-[#33406b]">{name}</p>
           </div>
         </motion.div>
       </div>
@@ -120,13 +120,13 @@ export default function GridReveal({ event }: { event: Event }) {
             exit={{ clipPath: "circle(0% at 50% min(78%, 420px))" }} transition={{ duration: 0.65, ease: [0.7, 0, 0.3, 1] }}>
             <span aria-hidden className="grid-rays" />
             {/* On phones the panel is taller than the screen, so the scene stays in its top 540px */}
-            <span aria-hidden className="absolute inset-x-0 bottom-0 top-[500px] block bg-[#a50a4c]" />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 top-[500px] block bg-[#002a86]" />
             <span className="absolute inset-x-0 top-0 block h-[min(100%,540px)]">
             <motion.span className="speed absolute inset-x-0 top-[13%] block text-center text-[clamp(2.6rem,8vw,5.6rem)]"
               initial={{ x: "-60%", opacity: 0 }} animate={phase === "wait" ? {} : { x: 0, opacity: 1 }}
               transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}>Special delivery</motion.span>
 
-            <span aria-hidden className="absolute inset-x-0 bottom-0 block h-[16%] bg-[#a50a4c]" />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 block h-[16%] bg-[#002a86]" />
             <span aria-hidden className="road-dash absolute inset-x-0 bottom-[7%] block h-1" data-moving={phase === "ride" || undefined} />
 
             <motion.span aria-hidden className="absolute bottom-[11%] block w-[clamp(170px,26vw,290px)] -translate-x-1/2"

@@ -25,8 +25,11 @@ export default function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 768px)");   // turning the phone can reach the desktop layout
+    const onWide = () => wide.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => { window.removeEventListener("keydown", onKey); wide.removeEventListener("change", onWide); };
   }, [open]);
 
   const nav = (id: string) => { setOpen(false); go(id); };
@@ -69,7 +72,9 @@ export default function Header() {
         {open && (
           <motion.nav id="mobile-menu" aria-label="Chapters"
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}
-            className="md:hidden fixed inset-x-0 top-[66px] bottom-0 bg-paper px-5 pt-6 overflow-y-auto">
+            data-lenis-prevent
+            // absolute, not fixed: the header's blur makes it the containing block for fixed children
+            className="md:hidden absolute inset-x-0 top-full h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain bg-paper px-5 pb-10 pt-2">
             <ol>
               {chapters.map((c, i) => (
                 <li key={c.id} className="border-b border-hairline">
