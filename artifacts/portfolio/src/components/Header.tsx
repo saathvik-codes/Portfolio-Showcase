@@ -53,7 +53,7 @@ export default function Header() {
         {open && (
           <motion.nav id="mobile-menu" aria-label="Chapters"
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}
-            className="md:hidden fixed inset-x-0 top-[66px] bottom-0 bg-paper px-5 pt-6 overflow-y-auto">
+            className="md:hidden absolute inset-x-0 top-full h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain bg-paper px-5 pb-10 pt-2">
             <ol>
               {chapters.map((c, i) => (
                 <li key={c.id} className="border-b border-hairline">
