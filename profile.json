@@ -234,7 +234,7 @@
         "Recharts"
       ],
       "repo": "https://github.com/saathvik-codes/pulse-customer-intelligence",
-      "live": "https://pulse-intel-red.vercel.app",
+      "live": "https://pulse-customer-intel.vercel.app",
       "concepts": [
         "Data & analytics",
         "Full-stack & web"
