@@ -727,6 +727,69 @@ def render_contact_convo():
 # MAIN GENERATION PIPELINE
 # -------------------------------------------------------------
 
+def render_proj_mcpwall():
+    # proj-mcpwall.jpg (4:5): a checkpoint in a wall. Parcels (tool calls) come down from the servers,
+    # Saathvik inspects each one at the gate, and one with a note hidden inside is pulled aside.
+    r = CollageRenderer(1200, 1500, seed=110)
+
+    def envelope(x, y, w=150, h=100, rot=0, color=WHITE_PAPER, depth=3):
+        r.add_rectangle(x, y, w, h, color, depth=depth, rot_deg=rot, pen_outline=BLACK_PEN)
+        if rot == 0:
+            r.pen_draw.line([(x, y), (x + w / 2, y + h * 0.55), (x + w, y)], fill=BLACK_PEN, width=3)
+
+    # Three server boxes along the top, each dropping parcels
+    for i, col in enumerate([TEAL, MUSTARD, GREY_PAPER]):
+        bx = 120 + i * 340
+        r.add_rectangle(bx, 110, 260, 150, col, depth=2)
+        for k in range(3):
+            r.pen_draw.ellipse([bx + 24 + k * 28, 132, bx + 38 + k * 28, 146], fill=BLACK_PEN)
+        r.pen_draw.line([(bx + 24, 200), (bx + 236, 200)], fill=BLACK_PEN, width=3)
+        r.pen_draw.line([(bx + 24, 228), (bx + 190, 228)], fill=BLACK_PEN, width=3)
+
+    # Parcels on their way down to the wall
+    envelope(200, 360)
+    envelope(560, 330)
+    envelope(860, 380)
+    envelope(770, 560, w=130, h=88)   # the one being inspected, under the glass
+
+    # The wall, with a gate in the middle
+    r.add_cutout(r.scissor_pts([(0, 700), (470, 700), (470, 860), (0, 860)], jitter=2.2), KRAFT_BROWN, depth=2)
+    r.add_cutout(r.scissor_pts([(730, 700), (1200, 700), (1200, 860), (730, 860)], jitter=2.2), KRAFT_BROWN, depth=2)
+    for bx in range(30, 470, 110):
+        r.pen_draw.line([(bx, 700), (bx, 860)], fill=(120, 88, 58), width=2)
+    for bx in range(760, 1200, 110):
+        r.pen_draw.line([(bx, 700), (bx, 860)], fill=(120, 88, 58), width=2)
+    r.pen_draw.line([(0, 780), (470, 780)], fill=(120, 88, 58), width=2)
+    r.pen_draw.line([(730, 780), (1200, 780)], fill=(120, 88, 58), width=2)
+    # Gate posts
+    r.add_rectangle(462, 660, 40, 220, KRAFT_LIGHT, depth=3)
+    r.add_rectangle(698, 660, 40, 220, KRAFT_LIGHT, depth=3)
+
+    # Saathvik at the gate, holding a magnifying glass over the parcel in front of him
+    r.draw_saathvik(cx=600, cy=760, scale=1.0, pose='standing', action='pointing', depth_base=4)
+    r.add_cutout(r.scissor_ellipse(705, 610, 46, 46, 28), WHITE_PAPER, depth=6, pen_outline=BLACK_PEN)
+    r.pen_draw.ellipse([668, 573, 742, 647], outline=TEAL, width=8)
+    r.pen_draw.line([(670, 645), (640, 690)], fill=BLACK_PEN, width=10)
+
+    # Cleared parcels below the wall, travelling on to the agent
+    envelope(560, 1110)
+    envelope(560, 1290)
+    r.pen_draw.line([(635, 1230), (635, 1270)], fill=TEAL, width=5)
+    r.pen_draw.polygon([(622, 1266), (648, 1266), (635, 1282)], fill=TEAL)
+    r.draw_other_person(cx=900, cy=1250, scale=1.1, color=TEAL, hair_color=BLACK_PEN, depth_base=4)
+
+    # The held tray on the left: one parcel with a terracotta note sticking out, stamped
+    r.add_rectangle(110, 1050, 300, 150, MUSTARD, depth=2)
+    r.add_rectangle(130, 1030, 260, 30, KRAFT_LIGHT, depth=3)
+    r.add_rectangle(180, 960, 70, 90, TERRACOTTA, depth=3, rot_deg=-14)
+    envelope(160, 990, w=180, h=110, color=WHITE_PAPER, depth=4)
+    r.pen_draw.ellipse([215, 1005, 285, 1075], outline=TERRACOTTA, width=6)
+    r.pen_draw.line([(228, 1018), (272, 1062)], fill=TERRACOTTA, width=6)
+    r.pen_draw.line([(272, 1018), (228, 1062)], fill=TERRACOTTA, width=6)
+
+    return r.finalize()
+
+
 def main():
     generators = {
         'hero-convo.jpg': render_hero_convo,
@@ -738,6 +801,7 @@ def main():
         'proj-querymind.jpg': render_proj_querymind,
         'proj-pulse.jpg': render_proj_pulse,
         'proj-hybrid-llm-rbac.jpg': render_proj_hybrid_llm_rbac,
+        'proj-mcpwall.jpg': render_proj_mcpwall,
         'credentials-study.jpg': render_credentials_study,
         'contact-convo.jpg': render_contact_convo,
     }
@@ -763,7 +827,7 @@ def main():
             img.save(out_path, 'JPEG', quality=88, optimize=True)
             print(f' -> Saved {out_path} ({os.path.getsize(out_path)} bytes)')
 
-    print('\nAll 11 journey illustrations successfully generated and stored!')
+    print('\nAll 12 journey illustrations successfully generated and stored!')
 
 if __name__ == '__main__':
     main()

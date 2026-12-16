@@ -425,6 +425,30 @@ export const flagshipProjects: FlagshipProject[] = [
       "Security & access",
       "Distributed systems"
     ]
+  },
+  {
+    "index": "08",
+    "slug": "mcpwall",
+    "title": "mcpwall",
+    "category": "Agent Security · MCP",
+    "year": "2026",
+    "accent": "#b4532a",
+    "question": "What stops an AI agent from obeying instructions hidden in a third-party tool?",
+    "answer": "A proxy between the agent and its MCP servers. It hides tools with poisoned descriptions, pins every tool's fingerprint so a later change is caught, and holds anything sending data out once the session has read private data and outside content until a person approves it.",
+    "architecture": "Python proxy on the official MCP SDK: one server facing the agent, one client per upstream. Policy in YAML, single-use approvals tied to the exact call, secret redaction, and an audit log where each entry carries the hash of the one before.",
+    "proofMetric": "10/10 attack replays stopped (10/10 ran without it) · 7/7 normal tasks pass · 48 tests",
+    "tags": [
+      "Python",
+      "MCP",
+      "AI Security",
+      "Prompt Injection",
+      "pytest"
+    ],
+    "repo": "https://github.com/saathvik-codes/mcpwall",
+    "concepts": [
+      "LLMs & agents",
+      "Security & access"
+    ]
   }
 ];
 

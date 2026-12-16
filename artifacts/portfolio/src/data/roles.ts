@@ -32,7 +32,7 @@ export const roles: RoleFit[] = [
       "Built a video verification agent for insurance with 226 automated tests.",
       "Trained a 77-intent classifier to 93% accuracy and raised an agent's eval pass rate from 67% to 83%.",
     ],
-    projects: ["switchboard", "hybrid-llm-rbac", "querymind"], concept: "LLMs & agents",
+    projects: ["mcpwall", "switchboard", "hybrid-llm-rbac"], concept: "LLMs & agents",
     resume: "/resumes/Saathvik_Kalepu_AI.pdf",
   },
   {
