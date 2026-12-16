@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
  */
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-type Key = "focus" | "role";
+type Key = "focus" | "role" | "project";
 const listeners = new Set<() => void>();
 const read = (k: Key) => new URLSearchParams(window.location.search).get(k) ?? "";
 

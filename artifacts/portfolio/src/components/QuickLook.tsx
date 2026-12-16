@@ -29,6 +29,7 @@ export default function QuickLook({ onNavigate }: { onNavigate: (id: string) => 
 
   const openProject = (s?: string) => {
     setParam("focus", s ? "" : slug(role.concept));
+    if (s) setParam("project", s);
     // let the list re-render before measuring where to scroll
     requestAnimationFrame(() => requestAnimationFrame(() => onNavigate(s ? `p-${s}` : "projects")));
   };

@@ -1,6 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { BookOpen, ExternalLink, Filter, Github } from "lucide-react";
-import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, Filter, Github } from "lucide-react";
+import { type KeyboardEvent, useMemo, useState } from "react";
 import { archiveProjects, flagshipProjects, numberWord, visualBuilds } from "@/data/portfolioData";
 import { setParam, slug, useParam } from "@/lib/focus";
 import ClusterLab from "./ClusterLab";
@@ -18,52 +18,101 @@ const caption: Record<string, string> = {
   "hybrid-llm-rbac": "who gets to see what",
 };
 
-function Page({ p, i }: { p: (typeof flagshipProjects)[number]; i: number }) {
-  const reduce = useReducedMotion();
-  const flip = i % 2 === 1;
-  const tilt = flip ? 2.2 : -2.2;
+type Flagship = (typeof flagshipProjects)[number];
 
+/** One project at a time: the visitor picks from the tabs instead of scrolling past seven tall pages. */
+function Page({ p }: { p: Flagship }) {
+  const reduce = useReducedMotion();
   return (
-    <article id={`p-${p.slug}`} className={`grid scroll-mt-24 items-center gap-10 lg:gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+    <motion.div
+      key={p.slug}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={reduce ? undefined : { opacity: 0, y: -8 }}
+      transition={{ duration: 0.25 }}
+      className="grid items-start gap-8 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-12"
+    >
       {/* Polaroid */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: -40, rotate: tilt * 4 }}
-        whileInView={{ opacity: 1, y: 0, rotate: tilt }}
-        viewport={{ once: true, margin: "-15% 0px" }}
-        transition={{ type: "spring", stiffness: 70, damping: 14 }}
-        whileHover={{ rotate: 0, scale: 1.02 }}
-        className="relative mx-auto w-full max-w-sm bg-surface p-3 pb-12 border border-hairline shadow-[0_18px_36px_-22px_rgba(34,29,23,.45)]"
-      >
+      <div className="relative mx-auto w-full max-w-[13rem] md:max-w-none rotate-[-1.5deg] bg-surface p-2.5 pb-10 border border-hairline shadow-[0_18px_36px_-22px_rgba(34,29,23,.45)]">
         <span aria-hidden className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
         <Illustration name={`proj-${p.slug}.jpg`} alt={`${p.title}: ${caption[p.slug] ?? p.category}`} ratio="4 / 5" parallax={false} />
-        <p className="hand absolute inset-x-0 bottom-2 text-center text-2xl text-muted">{caption[p.slug] ?? p.category.toLowerCase()}</p>
-      </motion.div>
+        <p className="hand absolute inset-x-0 bottom-1.5 text-center text-xl text-muted">{caption[p.slug] ?? p.category.toLowerCase()}</p>
+      </div>
 
       {/* Notes */}
-      <Reveal>
+      <div>
         <div className="flex items-baseline gap-4">
-          <span className="display text-6xl text-accent/80">{p.index}</span>
+          <span className="display text-5xl text-accent/80">{p.index}</span>
           <div>
-            <h3 className="font-serif text-3xl sm:text-4xl text-ink">{p.title}</h3>
+            <h3 className="font-serif text-3xl text-ink">{p.title}</h3>
             <p className="font-mono text-[.72rem] uppercase tracking-wider text-faint">{p.category} · {p.year}</p>
           </div>
         </div>
-        <p className="hand mt-6 text-[1.7rem] leading-tight text-accent">{p.question}</p>
-        <p className="mt-4 text-ink/90 leading-relaxed">{p.answer}</p>
-        <p className="mt-4 text-[.93rem] text-muted leading-relaxed">{p.architecture}</p>
-        <div className="relative mt-6 inline-block max-w-md rotate-[-1deg] bg-[#f6e7b4] px-5 py-3 shadow-[2px_3px_0_rgba(34,29,23,.08)]">
+        <p className="hand mt-4 text-[1.5rem] leading-tight text-accent">{p.question}</p>
+        <p className="mt-3 text-ink/90 leading-relaxed">{p.answer}</p>
+        <p className="mt-3 text-[.9rem] text-muted leading-relaxed">{p.architecture}</p>
+        <div className="relative mt-5 inline-block max-w-md rotate-[-1deg] bg-[#f6e7b4] px-5 py-3 shadow-[2px_3px_0_rgba(34,29,23,.08)]">
           <span aria-hidden className="tape -top-3 left-6 w-14 rotate-[6deg]" />
           <p className="font-mono text-[.8rem] leading-relaxed text-ink/80">{p.proofMetric}</p>
         </div>
-        <div className="mt-6"><TechList items={p.tags} /></div>
-        <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <div className="mt-5"><TechList items={p.tags} /></div>
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {p.repo && <IconLink href={p.repo} icon={Github}>Source</IconLink>}
           {p.companionRepo && <IconLink href={p.companionRepo.url} icon={Github}>{p.companionRepo.label}</IconLink>}
           {p.live && <IconLink href={p.live} icon={ExternalLink}>Live demo</IconLink>}
           {p.docsUrl && <IconLink href={p.docsUrl} icon={BookOpen}>API docs</IconLink>}
         </p>
-      </Reveal>
-    </article>
+      </div>
+    </motion.div>
+  );
+}
+
+function Notebook({ items }: { items: Flagship[] }) {
+  const chosen = useParam("project");
+  const at = Math.max(0, items.findIndex((p) => p.slug === chosen));
+  const p = items[at];
+  const [lab, setLab] = useState(false);
+  const go = (k: number) => setParam("project", items[(k + items.length) % items.length].slug);
+  const onKey = (e: KeyboardEvent) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    go(at + step);
+    requestAnimationFrame(() => document.getElementById(`tab-${items[(at + step + items.length) % items.length].slug}`)?.focus());
+  };
+
+  return (
+    <div id={`p-${p.slug}`} className="mt-12 scroll-mt-24">
+      <div role="tablist" aria-label="Projects" onKeyDown={onKey} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 sm:flex-wrap">
+        {items.map((q, k) => (
+          <button key={q.slug} id={`tab-${q.slug}`} role="tab" aria-selected={k === at} aria-controls="project-panel" tabIndex={k === at ? 0 : -1}
+            onClick={() => go(k)}
+            className={`shrink-0 rounded-sm border px-3.5 py-2 text-left transition-colors ${k === at ? "border-ink bg-ink text-paper" : "border-hairline bg-paper text-ink hover:border-ink"}`}>
+            <span className={`font-mono text-[.7rem] ${k === at ? "text-paper/70" : "text-faint"}`}>{q.index}</span>{" "}
+            <span className="text-sm font-medium">{q.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div id="project-panel" role="tabpanel" aria-labelledby={`tab-${p.slug}`} className="mt-8 min-h-[26rem] border border-hairline bg-paper p-5 sm:p-8">
+        <AnimatePresence mode="wait" initial={false}><Page key={p.slug} p={p} /></AnimatePresence>
+        <div className="mt-8 flex items-center justify-between border-t border-hairline pt-4 text-sm">
+          <button onClick={() => go(at - 1)} className="inline-flex items-center gap-1.5 text-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> <span className="hidden sm:inline">{items[(at - 1 + items.length) % items.length].title}</span><span className="sm:hidden">Previous</span></button>
+          <span className="font-mono text-[.72rem] text-faint tabular-nums">{at + 1} / {items.length}</span>
+          <button onClick={() => go(at + 1)} className="inline-flex items-center gap-1.5 text-muted hover:text-ink"><span className="hidden sm:inline">{items[(at + 1) % items.length].title}</span><span className="sm:hidden">Next</span> <ChevronRight size={16} aria-hidden /></button>
+        </div>
+      </div>
+
+      {p.slug === "quorumdb" && (
+        <div className="mt-6">
+          {lab ? <ClusterLab /> : (
+            <button onClick={() => setLab(true)} className="rounded-sm border border-hairline bg-paper px-5 py-3 text-sm font-medium text-ink hover:border-ink">
+              Try the cluster lab: pull the plug on a node yourself
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -107,19 +156,10 @@ export default function Projects() {
           <p role="status" className="sr-only">{flagship.length + list.length} projects shown</p>
         </div>
 
-        {flagship.length > 0 && (
-          <div className="mt-20 space-y-28 lg:space-y-36">
-            {flagship.map((p, i) => (
-              <div key={p.slug} className="space-y-20">
-                <Page p={p} i={i} />
-                {p.slug === "quorumdb" && <ClusterLab />}
-              </div>
-            ))}
-          </div>
-        )}
+        {flagship.length > 0 && <Notebook items={flagship} />}
 
         {/* Index cards */}
-        {list.length > 0 && <div className={flagship.length ? "mt-32" : "mt-16"}>
+        {list.length > 0 && <div className={flagship.length ? "mt-20" : "mt-16"}>
           <Reveal>
             <h3 className="font-serif text-3xl text-ink">{concept ? `Also about ${/^[A-Z]{2}/.test(concept) ? concept : concept.toLowerCase()}` : "More from the drawer"}</h3>
           </Reveal>
@@ -148,7 +188,7 @@ export default function Projects() {
         </div>}
 
         {/* Studio */}
-        {!concept && <div className="mt-28">
+        {!concept && <div className="mt-20">
           <Reveal>
             <h3 className="font-serif text-3xl text-ink">Interface studio</h3>
             <p className="mt-3 max-w-2xl text-muted">Front-end work I do under the name Saathvik Visuals, mostly for small businesses and cultural projects.</p>
