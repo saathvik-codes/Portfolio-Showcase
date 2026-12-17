@@ -838,8 +838,56 @@ def render_proj_citewise():
     return r.finalize()
 
 
+def render_proj_lakehouse_etl():
+    # proj-lakehouse-etl.jpg (4:5): three stacked trays (bronze, silver, gold). Trip slips fall from tray to tray;
+    # bad slips are pulled aside into a quarantine box, each with a red tag saying why.
+    r = CollageRenderer(1200, 1500, seed=112)
+    BRONZE, SILVER, GOLD = (176, 110, 60), (190, 194, 198), (222, 176, 58)
+
+    def tray(y, colour, slips):
+        r.add_cutout(r.scissor_pts([(120, y), (760, y), (720, y + 150), (160, y + 150)], jitter=2.2), colour, depth=2,
+                     pen_outline=BLACK_PEN)
+        for i in range(slips):
+            x = 190 + i * 92
+            r.add_rectangle(x, y - 30 + (i % 2) * 8, 70, 46, WHITE_PAPER, depth=3, rot_deg=(i % 3 - 1) * 4,
+                            pen_outline=BLACK_PEN)
+            r.pen_draw.line([(x + 12, y - 8 + (i % 2) * 8), (x + 58, y - 8 + (i % 2) * 8)], fill=BLACK_PEN, width=3)
+
+    tray(220, BRONZE, 6)
+    tray(620, SILVER, 5)
+    tray(1020, GOLD, 4)
+
+    # Chutes between the trays
+    for y in (370, 770):
+        r.pen_draw.line([(440, y), (440, y + 200)], fill=BLACK_PEN, width=5)
+        r.pen_draw.polygon([(420, y + 180), (460, y + 180), (440, y + 215)], fill=BLACK_PEN)
+
+    # Gold tray feeds a little star schema: one fact card, four dimension cards
+    r.add_rectangle(380, 1250, 120, 80, TEAL, depth=4, pen_outline=BLACK_PEN)
+    for (dx, dy), (fx, fy), (tx, ty) in [((-170, -40), (380, 1270), (300, 1238)), ((170, -40), (500, 1270), (550, 1238)),
+                                         ((-170, 90), (380, 1310), (300, 1368)), ((170, 90), (500, 1310), (550, 1368))]:
+        r.add_rectangle(380 + dx, 1250 + dy, 90, 56, WHITE_PAPER, depth=4, pen_outline=BLACK_PEN)
+        r.pen_draw.line([(fx, fy), (tx, ty)], fill=BLACK_PEN, width=3)
+
+    # Quarantine box to the right, with rejected slips carrying red tags
+    r.add_cutout(r.scissor_pts([(860, 980), (1120, 980), (1120, 1240), (860, 1240)], jitter=2.4), KRAFT_BROWN, depth=2,
+                 pen_outline=BLACK_PEN)
+    for i, (x, y) in enumerate([(880, 940), (960, 925), (1035, 945)]):
+        r.add_rectangle(x, y, 66, 44, WHITE_PAPER, depth=3, rot_deg=(i - 1) * 9, pen_outline=BLACK_PEN)
+        r.add_rectangle(x + 40, y - 18, 26, 34, TERRACOTTA, depth=4, rot_deg=12)
+    # A slip mid-flight from the silver tray to quarantine
+    r.pen_draw.line([(760, 640), (900, 880)], fill=TERRACOTTA, width=4)
+    r.add_rectangle(820, 720, 62, 42, WHITE_PAPER, depth=4, rot_deg=20, pen_outline=BLACK_PEN)
+
+    # Saathvik beside the trays, pointing at the quarantine box
+    r.draw_saathvik(cx=990, cy=540, scale=0.95, pose='standing', action='pointing', depth_base=4)
+
+    return r.finalize()
+
+
 def main():
     generators = {
+        'proj-lakehouse-etl.jpg': render_proj_lakehouse_etl,
         'hero-convo.jpg': render_hero_convo,
         'about-convo.jpg': render_about_convo,
         'proj-quorumdb.jpg': render_proj_quorumdb,

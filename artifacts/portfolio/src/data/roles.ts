@@ -42,7 +42,7 @@ export const roles: RoleFit[] = [
       "Found that late delivery takes reviews from 4.29 stars to 2.27, and tested that it wasn't chance.",
       "Segmented 5,878 customers and £17.7M of revenue into a live retention dashboard.",
     ],
-    projects: ["pulse", "querymind", "onroad"], concept: "Data & analytics",
+    projects: ["pulse", "lakehouse-etl", "querymind"], concept: "Data & analytics",
     resume: "/resumes/Saathvik_Kalepu_Data.pdf",
   },
   {

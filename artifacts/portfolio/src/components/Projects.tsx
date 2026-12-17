@@ -18,6 +18,7 @@ const caption: Record<string, string> = {
   "hybrid-llm-rbac": "who gets to see what",
   mcpwall: "checking every parcel at the door",
   citewise: "only what the pages say",
+  "lakehouse-etl": "every bad row set aside, with a reason",
 };
 
 type Flagship = (typeof flagshipProjects)[number];
