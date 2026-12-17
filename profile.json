@@ -323,6 +323,30 @@
         "LLMs & agents",
         "Machine learning & NLP"
       ]
+    },
+    {
+      "index": "10",
+      "slug": "lakehouse-etl",
+      "title": "Lakehouse ETL",
+      "category": "Data Engineering · Spark",
+      "year": "2026",
+      "accent": "#4d7c0f",
+      "question": "How do you load millions of messy taxi trips so every bad row is caught, explained and kept out of the reports?",
+      "answer": "Each trip is checked against 14 rules. Over three months, 451,244 rows (4.72%) landed in a quarantine table with the reason each one failed, and the other 9.1M feed a star schema.",
+      "architecture": "NYC taxi trip files flow through bronze (raw, schema enforced), silver (typed, de-duplicated, validated) and gold (a trips fact table, four dimensions and four pre-built summaries), all Delta Lake tables split by year and month. Loads are incremental and safe to re-run: adding a month leaves earlier files untouched, and re-loading a month gives identical row counts.",
+      "proofMetric": "9.55M trips loaded · 451K quarantined with reasons · 83 tests",
+      "tags": [
+        "PySpark",
+        "Delta Lake",
+        "Spark SQL",
+        "Python",
+        "pytest"
+      ],
+      "repo": "https://github.com/saathvik-codes/lakehouse-etl",
+      "concepts": [
+        "Data & analytics",
+        "Databases & storage"
+      ]
     }
   ],
   "archiveProjects": [
@@ -444,6 +468,39 @@
       ]
     },
     {
+      "title": "TwinIQ: Retail Decision Dashboard",
+      "category": "AI / ML & Data",
+      "summary": "A retail analytics dashboard with forecasting, customer, scenario and supply-chain views over ten retail datasets. A lightweight Node API validates each dataset before serving it, with tests on both ends.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "repo": "https://github.com/saathvik-codes/twiniq-decision-hub",
+      "concepts": [
+        "Data & analytics",
+        "Full-stack & web"
+      ]
+    },
+    {
+      "title": "CogniShield: Explainable Anomaly Detection",
+      "category": "AI / ML & Data",
+      "summary": "Watches activity on a Windows machine, flags unusual behaviour with scikit-learn and explains each alert in plain words. Decoy files raise an alarm when touched, and alerts export to PDF or a SIEM-style feed.",
+      "stack": [
+        "Python",
+        "Flask",
+        "scikit-learn",
+        "React",
+        "SQLite"
+      ],
+      "repo": "https://github.com/saathvik-codes/Explainable-Behavioral-Security-Platform",
+      "concepts": [
+        "Machine learning & NLP",
+        "Security & access"
+      ]
+    },
+    {
       "title": "Spring Boot Service Collection",
       "category": "Systems & Backend",
       "summary": "Ten focused Spring Boot services, including HiveCRM, GateKeeper (sliding-window rate limiter), FraudShield, TaskWave (STOMP WebSockets), StockSeer, LaunchDeck, CarePulse and FleetPulse.",
@@ -491,6 +548,39 @@
       "live": "https://spice-trail-zeta.vercel.app/",
       "concepts": [
         "Full-stack & web"
+      ]
+    },
+    {
+      "title": "Serenity: Mental Wellness Platform",
+      "category": "Full-Stack & Mobile",
+      "summary": "Mood tracking, daily check-ins, guided breathing and an AI companion built on Gemini, with XP and badges that reward coming back.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Express",
+        "Supabase",
+        "Gemini API"
+      ],
+      "repo": "https://github.com/saathvik-codes/Serenity-Mental-Wellness-Platform",
+      "concepts": [
+        "Full-stack & web",
+        "LLMs & agents"
+      ]
+    },
+    {
+      "title": "Crowdfunding Platform",
+      "category": "Full-Stack & Mobile",
+      "summary": "A database-systems project: campaigns, pledges and progress tracking with separate admin, founder and investor roles, JWT logins and a MySQL schema.",
+      "stack": [
+        "Next.js",
+        "Express",
+        "MySQL",
+        "JWT"
+      ],
+      "repo": "https://github.com/saathvik-codes/Crowdfunding-Platform",
+      "concepts": [
+        "Full-stack & web",
+        "Databases & storage"
       ]
     }
   ],
