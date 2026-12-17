@@ -17,6 +17,7 @@ const caption: Record<string, string> = {
   pulse: "who's quietly drifting away",
   "hybrid-llm-rbac": "who gets to see what",
   mcpwall: "checking every parcel at the door",
+  citewise: "only what the pages say",
 };
 
 type Flagship = (typeof flagshipProjects)[number];

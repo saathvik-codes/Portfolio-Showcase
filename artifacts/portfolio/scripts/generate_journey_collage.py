@@ -790,6 +790,54 @@ def render_proj_mcpwall():
     return r.finalize()
 
 
+def render_proj_citewise():
+    # proj-citewise.jpg (4:5): open documents on a desk. The answer card is tied by thread to the exact lines it
+    # came from; a question the pages cannot answer is set aside with a blank card instead of a guess.
+    r = CollageRenderer(1200, 1500, seed=111)
+
+    def page(x, y, w, h, rot, lines, marks=()):
+        r.add_rectangle(x, y, w, h, WHITE_PAPER, depth=2, rot_deg=rot, pen_outline=BLACK_PEN)
+        for i in range(lines):
+            ly = y + 50 + i * 38
+            lw = w - 70 - (i % 3) * 30
+            if i in marks:   # highlighted evidence
+                r.add_rectangle(x + 30, ly - 12, lw, 24, (240, 214, 140), depth=3)
+            r.pen_draw.line([(x + 35, ly), (x + 30 + lw, ly)], fill=BLACK_PEN, width=3)
+
+    # Desk
+    r.add_cutout(r.scissor_pts([(40, 980), (1160, 980), (1160, 1440), (40, 1440)], jitter=2.4), KRAFT_BROWN, depth=1)
+
+    # Three source pages pinned to the wall, two with highlighted lines
+    page(80, 90, 300, 400, 0, 9, marks=(2, 3))
+    page(450, 60, 300, 420, 0, 9, marks=(5,))
+    page(820, 110, 300, 380, 0, 8)
+
+    # The answer card on the desk, with a teal header and tick
+    r.add_rectangle(330, 1040, 420, 250, WHITE_PAPER, depth=4, pen_outline=BLACK_PEN)
+    r.add_rectangle(330, 1040, 420, 50, TEAL, depth=5)
+    for i in range(4):
+        r.pen_draw.line([(360, 1130 + i * 38), (700 - (i % 2) * 70, 1130 + i * 38)], fill=BLACK_PEN, width=3)
+    r.pen_draw.line([(700, 1065), (712, 1078), (735, 1052)], fill=WHITE_PAPER, width=6)
+
+    # Threads from the answer back to the highlighted evidence
+    for (sx, sy), (ex, ey) in [((400, 1040), (250, 214)), ((470, 1040), (330, 252)), ((620, 1040), (600, 300))]:
+        r.pen_draw.line([(sx, sy), (ex, ey)], fill=TERRACOTTA, width=4)
+        r.pen_draw.ellipse([ex - 9, ey - 9, ex + 9, ey + 9], fill=TERRACOTTA)
+
+    # Saathvik beside the desk, pointing at the evidence
+    r.draw_saathvik(cx=960, cy=900, scale=1.05, pose='standing', action='pointing', depth_base=4)
+
+    # Off to the side: a question with no source, answered by an honest blank card
+    r.add_rectangle(90, 690, 200, 130, MUSTARD, depth=3, rot_deg=-6)
+    r.pen_draw.arc([160, 715, 215, 765], 200, 20, fill=BLACK_PEN, width=7)
+    r.pen_draw.line([(195, 762), (188, 782)], fill=BLACK_PEN, width=7)
+    r.pen_draw.ellipse([181, 792, 193, 804], fill=BLACK_PEN)
+    r.add_rectangle(110, 1080, 170, 120, WHITE_PAPER, depth=4, rot_deg=5, pen_outline=BLACK_PEN)
+    r.pen_draw.line([(140, 1140), (250, 1140)], fill=GREY_PAPER, width=4)
+
+    return r.finalize()
+
+
 def main():
     generators = {
         'hero-convo.jpg': render_hero_convo,
@@ -802,6 +850,7 @@ def main():
         'proj-pulse.jpg': render_proj_pulse,
         'proj-hybrid-llm-rbac.jpg': render_proj_hybrid_llm_rbac,
         'proj-mcpwall.jpg': render_proj_mcpwall,
+        'proj-citewise.jpg': render_proj_citewise,
         'credentials-study.jpg': render_credentials_study,
         'contact-convo.jpg': render_contact_convo,
     }
