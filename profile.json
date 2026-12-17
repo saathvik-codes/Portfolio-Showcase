@@ -272,6 +272,55 @@
         "Security & access",
         "Distributed systems"
       ]
+    },
+    {
+      "index": "08",
+      "slug": "mcpwall",
+      "title": "mcpwall",
+      "category": "Agent Security · MCP",
+      "year": "2026",
+      "accent": "#b4532a",
+      "question": "What stops an AI agent from obeying instructions hidden in a third-party tool?",
+      "answer": "A proxy between the agent and its MCP servers. It hides tools with poisoned descriptions, pins every tool's fingerprint so a later change is caught, and holds anything sending data out once the session has read private data and outside content until a person approves it.",
+      "architecture": "Python proxy on the official MCP SDK: one server facing the agent, one client per upstream. Policy in YAML, single-use approvals tied to the exact call, secret redaction, and an audit log where each entry carries the hash of the one before.",
+      "proofMetric": "10/10 attack replays stopped (10/10 ran without it) · 7/7 normal tasks pass · 48 tests",
+      "tags": [
+        "Python",
+        "MCP",
+        "AI Security",
+        "Prompt Injection",
+        "pytest"
+      ],
+      "repo": "https://github.com/saathvik-codes/mcpwall",
+      "concepts": [
+        "LLMs & agents",
+        "Security & access"
+      ]
+    },
+    {
+      "index": "09",
+      "slug": "citewise",
+      "title": "Citewise",
+      "category": "RAG · Grounded Q&A",
+      "year": "2026",
+      "accent": "#2f6b66",
+      "question": "How do you stop a document assistant from answering confidently when the answer isn't in the documents?",
+      "answer": "Every answer has to come from retrieved passages and carry citations. A verifier agent checks it against the sources, and a question the documents can't answer gets a refusal, not a guess. Writing the eval suite caught two real bugs: a classifier refusing valid questions, and a harness scoring correct refusals as failures.",
+      "architecture": "Ingests PDF, DOCX and text with section-aware chunking into FAISS. Hybrid semantic and keyword retrieval over several rewrites of each question, then classifier, answer and verifier agents behind FastAPI with a Streamlit UI. Runs offline on Ollama through Docker Compose, or on OpenAI, Anthropic or Gemini with one setting.",
+      "proofMetric": "11/11 eval cases (grounded answers and correct refusals) · 16 tests · runs fully offline",
+      "tags": [
+        "Python",
+        "LangChain",
+        "FAISS",
+        "FastAPI",
+        "Ollama",
+        "Docker"
+      ],
+      "repo": "https://github.com/saathvik-codes/citewise",
+      "concepts": [
+        "LLMs & agents",
+        "Machine learning & NLP"
+      ]
     }
   ],
   "archiveProjects": [
@@ -390,23 +439,6 @@
       "concepts": [
         "Machine learning & NLP",
         "Full-stack & web"
-      ]
-    },
-    {
-      "title": "RAG Document Assistant",
-      "category": "AI / ML & Data",
-      "summary": "Answers questions from your documents and says so when the answer isn't there. Combines semantic and keyword search; 16/16 tests and 11/11 eval cases pass.",
-      "stack": [
-        "Python",
-        "LangChain",
-        "FAISS",
-        "FastAPI",
-        "Docker"
-      ],
-      "repo": "https://github.com/saathvik-codes/RAG-Document-Assistant",
-      "concepts": [
-        "LLMs & agents",
-        "Machine learning & NLP"
       ]
     },
     {
