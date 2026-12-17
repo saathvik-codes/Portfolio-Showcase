@@ -224,14 +224,16 @@
       "accent": "#be123c",
       "question": "When top-line revenue looks flat, where is repeat customer retention slipping?",
       "answer": "RFM scoring and cohort retention show who is going quiet before it reaches total revenue: £3.5M sits with repeat buyers who are well past their usual ordering rhythm.",
-      "architecture": "End-to-end customer intelligence pipeline transforming two years of UCI Online Retail II invoices via pandas + DuckDB into cohort retention matrices and Next.js + Recharts views.",
+      "architecture": "End-to-end customer intelligence pipeline transforming two years of UCI Online Retail II invoices via pandas + DuckDB into cohort retention matrices and Next.js + Recharts views. The same logic is rebuilt as a five-page Power BI report in DAX, and a check script matches it to the Python for all 5,878 customers.",
       "proofMetric": "£17.7M revenue · 36,969 orders · 5,878 customers segmented",
       "tags": [
         "Python",
         "pandas",
         "DuckDB",
         "Next.js",
-        "Recharts"
+        "Recharts",
+        "Power BI",
+        "DAX"
       ],
       "repo": "https://github.com/saathvik-codes/pulse-customer-intelligence",
       "live": "https://pulse-customer-intel.vercel.app",
